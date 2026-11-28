@@ -6,7 +6,7 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>3D棒人間アクションゲーム - 5キャラ＆全23Wave (Ver 3.2 瞬殺除外版)</title>
+    <title>3D棒人間アクションゲーム - 5キャラ＆全23Wave (Ver 3.3)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
@@ -301,7 +301,7 @@
 </head>
 <body>
 
-    <h1>⚔️ 3D棒人間アクションゲーム - 5キャラ＆全23Wave <span style="font-size: 13px; color: #ec4899; vertical-align: middle; border: 1px solid #ec4899; padding: 2px 6px; border-radius: 6px;">Ver 3.2 瞬殺除外版</span> ⚔️</h1>
+    <h1>⚔️ 3D棒人間アクションゲーム - 5キャラ＆全23Wave <span style="font-size: 13px; color: #38bdf8; vertical-align: middle; border: 1px solid #38bdf8; padding: 2px 6px; border-radius: 6px;">Ver 3.3</span> ⚔️</h1>
 
     <!-- キャラクター選択UI -->
     <div id="char-select-container">
@@ -361,7 +361,8 @@
     </div>
 
     <div id="controls-guide">
-        🎮 <b>3D操作:</b> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>/<kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> : 3D移動 | <kbd>Space</kbd> : 攻撃 | <kbd>Q</kbd> : 必殺技 | <kbd>E</kbd> : 全画面瞬殺 <span style="color:#ec4899;">(※瞬殺撃破は15体条件に加算されません)</span>
+        🎮 <b>3D操作:</b> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>/<kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> : 3D移動 | <kbd>Space</kbd> : 攻撃 | <kbd>Q</kbd> : 必殺技 | <kbd>E</kbd> : 全画面瞬殺 <span style="color:#ec4899;">(※瞬殺撃破は15体条件に加算されません)</span><br>
+        🎁 <b>出現アイテム (4種):</b> ❤️HP全回復 | ✨5秒間無敵 | 💚HP50%回復 | 💀敵10体強襲 <span style="color:#94a3b8;">(※グルメスパイザーは削除されました)</span>
     </div>
 
     <div id="toast">コードをコピーしました！</div>
@@ -1095,11 +1096,6 @@ class ItemDrop3D {
             const skullGeo = new THREE.BoxGeometry(0.9, 0.9, 0.9);
             const m = new THREE.Mesh(skullGeo, new THREE.MeshStandardMaterial({ color: color, roughness: 0.4 }));
             this.group.add(m);
-        } else if (type === 'gourmet_spyzer') {
-            color = 0xf97316;
-            const bottleGeo = new THREE.BoxGeometry(0.7, 1.3, 0.7);
-            const m = new THREE.Mesh(bottleGeo, new THREE.MeshStandardMaterial({ color: color, roughness: 0.3 }));
-            this.group.add(m);
         }
 
         const ringGeo = new THREE.TorusGeometry(1.2, 0.08, 8, 24);
@@ -1669,7 +1665,7 @@ function updateGame() {
     itemSpawnTimer--;
     if (itemSpawnTimer <= 0) {
         itemSpawnTimer = 380;
-        const types = ['full_heal', 'invincible', 'half_heal', 'enemy_spawner', 'gourmet_spyzer'];
+        const types = ['full_heal', 'invincible', 'half_heal', 'enemy_spawner'];
         const chosen = types[Math.floor(Math.random() * types.length)];
         const ix = (Math.random() - 0.5) * (arenaWidth - 16);
         const iz = (Math.random() - 0.5) * (arenaDepth - 12);
@@ -1699,11 +1695,6 @@ function updateGame() {
                 screenShake = 14;
                 playSound('hit');
                 addFloatingText(player.pos.x, player.pos.y, player.pos.z, '💀 呪い発動! 敵10体強襲!', '#ef4444');
-            } else if (item.type === 'gourmet_spyzer') {
-                player.specialCooldown = 0;
-                playSound('win');
-                playSound('special');
-                addFloatingText(player.pos.x, player.pos.y, player.pos.z, '💥 グルメスパイザー! 必殺技リセット!', '#f97316');
             }
             spawnParticleExplosion(item.group.position, 0xffffff, 14, 0.4);
             item.destroy();
