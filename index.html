@@ -6,7 +6,7 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>3D棒人間アクションゲーム - 5キャラ＆全23Wave (Ver 3.4 伝説のコーラ登場)</title>
+    <title>3D棒人間アクションゲーム - 5キャラ＆全23Wave (Ver 3.5 伝説のコーラ完全実装)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
@@ -145,7 +145,7 @@
             justify-content: center;
             z-index: 10;
         }
-        .copy-btn, .action-btn, .reset-btn, .fullscreen-btn, .ultimate-btn {
+        .copy-btn, .action-btn, .reset-btn, .fullscreen-btn, .ultimate-btn, .cola-btn {
             color: white;
             border: none;
             padding: 7px 15px;
@@ -159,6 +159,15 @@
             display: flex;
             align-items: center;
             gap: 6px;
+        }
+        .cola-btn {
+            background: linear-gradient(135deg, #b45309, #dc2626);
+            border: 1px solid rgba(245, 158, 11, 0.7);
+        }
+        .cola-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.2);
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.6);
         }
         .action-btn {
             background: linear-gradient(135deg, #f59e0b, #ef4444);
@@ -204,7 +213,7 @@
             box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
             filter: brightness(1.1);
         }
-        .copy-btn:active, .action-btn:active, .reset-btn:active, .fullscreen-btn:active, .ultimate-btn:active {
+        .copy-btn:active, .action-btn:active, .reset-btn:active, .fullscreen-btn:active, .ultimate-btn:active, .cola-btn:active {
             transform: translateY(0);
         }
         #controls-guide {
@@ -301,7 +310,7 @@
 </head>
 <body>
 
-    <h1>⚔️ 3D棒人間アクションゲーム - 5キャラ＆全23Wave <span style="font-size: 13px; color: #f59e0b; vertical-align: middle; border: 1px solid #f59e0b; padding: 2px 6px; border-radius: 6px;">Ver 3.4 🥤伝説のコーラ登場</span> ⚔️</h1>
+    <h1>⚔️ 3D棒人間アクションゲーム - 5キャラ＆全23Wave <span style="font-size: 13px; color: #f59e0b; vertical-align: middle; border: 1px solid #f59e0b; padding: 2px 6px; border-radius: 6px;">Ver 3.5 🥤伝説のコーラ【完全実装版】</span> ⚔️</h1>
 
     <!-- キャラクター選択UI -->
     <div id="char-select-container">
@@ -355,14 +364,15 @@
     <div class="toolbar">
         <button class="action-btn" id="specialBtn" onclick="triggerSpecialMove()">⚡ 必殺技 (Q)</button>
         <button class="ultimate-btn" id="ultimateBtn" onclick="triggerUltimateMove()">💥 全画面瞬殺 (E)</button>
+        <button class="cola-btn" id="colaBtn" onclick="drinkLegendaryCola()">🥤 伝説のコーラ (C)</button>
         <button class="reset-btn" onclick="restartGame()">🔄 リセット</button>
         <button class="fullscreen-btn" id="fullscreenBtn" onclick="toggleFullscreen()">🖥️ 拡大</button>
         <button class="copy-btn" onclick="copySourceCode()">📋 コピー</button>
     </div>
 
     <div id="controls-guide">
-        🎮 <b>3D操作:</b> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>/<kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> : 3D移動 | <kbd>Space</kbd> : 攻撃 | <kbd>Q</kbd> : 必殺技 | <kbd>E</kbd> : 全画面瞬殺 <span style="color:#ec4899;">(※瞬殺撃破は15体条件に加算されません)</span><br>
-        🎁 <b>出現アイテム (5種):</b> ❤️HP全回復 | ✨5秒間無敵 | 💚HP50%回復 | 💀敵10体強襲 | 🥤<b style="color:#f59e0b;">伝説のコーラ</b> (必殺技クールダウン即時リチャージ!)
+        🎮 <b>3D操作:</b> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>/<kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> : 3D移動 | <kbd>Space</kbd> : 攻撃 | <kbd>Q</kbd> : 必殺技 | <kbd>E</kbd> : 全画面瞬殺 | <kbd>C</kbd> : <b>🥤伝説のコーラ</b><br>
+        🎁 <b>出現アイテム:</b> ❤️HP全回復 | ✨5秒間無敵 | 💚HP50%回復 | 💀敵10体強襲 | 🥤<b style="color:#f59e0b;">伝説のコーラ</b> (全必殺技即時READY＋炭酸加速＋HP回復！)
     </div>
 
     <div id="toast">コードをコピーしました！</div>
@@ -472,7 +482,7 @@ const keys = {
 
 window.addEventListener('keydown', (e) => {
     initAudio();
-    if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyE'].includes(e.code)) {
+    if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyE', 'KeyC'].includes(e.code)) {
         e.preventDefault();
     }
     if (e.code === 'ArrowUp' || e.code === 'KeyW') keys.ArrowUp = true;
@@ -482,10 +492,11 @@ window.addEventListener('keydown', (e) => {
     if (e.code === 'Space') keys.Space = true;
     if (e.code === 'KeyQ') keys.KeyQ = true;
     if (e.code === 'KeyE') triggerUltimateMove();
+    if (e.code === 'KeyC') drinkLegendaryCola();
 }, { passive: false });
 
 window.addEventListener('keyup', (e) => {
-    if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyE'].includes(e.code)) {
+    if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyE', 'KeyC'].includes(e.code)) {
         e.preventDefault();
     }
     if (e.code === 'ArrowUp' || e.code === 'KeyW') keys.ArrowUp = false;
@@ -1356,9 +1367,17 @@ class Player3D {
         if (keys.ArrowLeft) moveX -= 1;
         if (keys.ArrowRight) moveX += 1;
 
+        let currentSpeed = this.speed;
+        if (colaBuffTimer > 0) {
+            currentSpeed *= 1.35;
+            if (Math.random() < 0.25) {
+                spawnParticleExplosion(this.pos, 0xfbbf24, 1, 0.2);
+            }
+        }
+
         if (moveX !== 0 || moveZ !== 0) {
             const moveVec = new THREE.Vector3(moveX, 0, moveZ).normalize();
-            this.pos.addScaledVector(moveVec, this.speed);
+            this.pos.addScaledVector(moveVec, currentSpeed);
 
             const targetAngle = Math.atan2(moveVec.x, moveVec.z);
             this.stickman.root.rotation.y = targetAngle;
@@ -1640,6 +1659,40 @@ function triggerUltimateMove() {
     enemies = [];
 }
 
+let colaBuffTimer = 0;
+let firstColaSpawned = false;
+let gameFrameCount = 0;
+
+function drinkLegendaryCola() {
+    initAudio();
+    if (gameOver || gameWon || !player) return;
+
+    // 1. 必殺技（Q）クールダウン即時リセット
+    player.specialCooldown = 0;
+
+    // 2. 全画面瞬殺（E）チャージ即時MAX（15体分）
+    killCount = REQUIRED_KILLS_FOR_ULTIMATE;
+
+    // 3. HP回復（+5）
+    player.hp = Math.min(player.maxHp, player.hp + 5);
+
+    // 4. 炭酸加速バフ（10秒）
+    colaBuffTimer = 600;
+
+    screenShake = 18;
+    flashOverlay.style.opacity = '0.75';
+    setTimeout(() => { flashOverlay.style.opacity = '0'; }, 220);
+
+    playSound('win');
+    playSound('special');
+    addFloatingText(player.pos.x, player.pos.y, player.pos.z, '🥤 伝説のコーラ!! 全能力即時MAX解放!! 🥤', '#f59e0b');
+
+    // 炭酸シュワシュワの泡パーティクル爆発
+    spawnParticleExplosion(player.pos, 0xfbbf24, 25, 0.8);
+    spawnParticleExplosion(player.pos, 0xffffff, 18, 0.6);
+    spawnParticleExplosion(player.pos, 0xef4444, 14, 0.5);
+}
+
 function spawnExtraEnemies(count = 10) {
     for (let i = 0; i < count; i++) {
         const ex = (Math.random() - 0.5) * (arenaWidth - 10);
@@ -1661,6 +1714,9 @@ function restartGame() {
     killCount = 0;
     gameOver = false;
     gameWon = false;
+    colaBuffTimer = 0;
+    firstColaSpawned = false;
+    gameFrameCount = 0;
 
     player = new Player3D(selectedCharIndex);
     spawnWave(currentWave);
@@ -1673,6 +1729,16 @@ function updateGame() {
     if (gameOver || gameWon) return;
 
     player.update();
+
+    if (colaBuffTimer > 0) colaBuffTimer--;
+
+    // ゲーム開始直後 (約1.5秒後) に確定で目の前に伝説のコーラを1本飛来！
+    gameFrameCount++;
+    if (!firstColaSpawned && gameFrameCount >= 90 && player) {
+        firstColaSpawned = true;
+        itemDrops.push(new ItemDrop3D(player.pos.x + 2.5, player.pos.z, 'legendary_cola'));
+        addFloatingText(player.pos.x, player.pos.y, player.pos.z, '🥤 伝説のコーラが目の前に飛来!!', '#f59e0b');
+    }
 
     // プレイヤーに追従するダイナミック3Dカメラ
     const targetCamX = player.pos.x * 0.35;
@@ -1728,14 +1794,7 @@ function updateGame() {
                 playSound('hit');
                 addFloatingText(player.pos.x, player.pos.y, player.pos.z, '💀 呪い発動! 敵10体強襲!', '#ef4444');
             } else if (item.type === 'legendary_cola') {
-                player.specialCooldown = 0;
-                playSound('win');
-                playSound('special');
-                screenShake = 8;
-                addFloatingText(player.pos.x, player.pos.y, player.pos.z, '🥤 伝説のコーラ!! 必殺技即時リチャージ!!', '#f59e0b');
-                spawnParticleExplosion(player.pos, 0xfbbf24, 18, 0.6);
-                spawnParticleExplosion(player.pos, 0xffffff, 12, 0.5);
-                spawnParticleExplosion(player.pos, 0xef4444, 8, 0.4);
+                drinkLegendaryCola();
             }
             spawnParticleExplosion(item.group.position, 0xffffff, 14, 0.4);
             item.destroy();
